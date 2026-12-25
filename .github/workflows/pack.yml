@@ -1,0 +1,24 @@
+name: Build CMFM
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Zip pack folder to mcpack
+        run: |
+          cd pack
+          zip -r ../CMFM_1.20.mcpack .
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CMFM_1.20
+          path: CMFM_1.20.mcpack
